@@ -18,6 +18,20 @@ Eight self-contained Agent Skills bundling the pose (1,439), costume (1,407) and
 | [`costume-reference-sexy`](skills/costume-reference-sexy) | 339 | 服装：内衣睡衣 / 性感穿搭（**18+**） | 8 MB |
 | [`portrait-reference`](skills/portrait-reference) | 1499 | 人像：正脸参考 / 造型氛围，4 种发长、51 种发型 | 91 MB |
 
+
+## How to use (English)
+
+1. Pick a skill from the table above that matches what you need (full-body, upper-body, couple, costume, or portrait).
+2. Open that skill's `references/catalog.csv` and find the row by pose/outfit name and camera angle. The `图片` column holds the image path, relative to the skill root — for example `images/full_single_P041_front.webp`.
+3. Pass that image to your image/video model as a pose or composition reference (ControlNet / pose reference / reference image), and note in your prompt: "pose reference only — do not copy the outfit, hairstyle, or art style".
+4. Need multiple angles of the same pose? Take several rows of the same pose. For multi-person scenes, pick one pose per character.
+5. Skills can be combined: portrait fixes the face and hairstyle, costume fixes the outfit, pose fixes the action.
+
+Notes:
+- Reference images are pose skeletons only. Generated content must follow the content rules of the platform you use.
+- Skills marked 18+ contain adult-oriented poses. Do not use them to generate content involving minors or anything illegal.
+- Images are copyrighted by the original author ギア (ai-pose-gallery.pages.dev), Chinese edition by anhao/ai-pose-gallery-zh. Personal creative reference only, no commercial use.
+
 姿势图有 5 种视角中的若干个：正面 / 斜侧 / 侧面 / 俯视 / 仰视。服装、人像图最长边缩放到 1000px。三类技能可组合：人像定脸和发型 + 服装定穿搭 + 姿势定动作。
 
 ## 目录结构
@@ -82,3 +96,17 @@ Agent 会读 `catalog.csv` 找到对应姿势的 `images/…webp`，把它作为
 - **图片与原始数据著作权归原作者ギア（[@giaaibusi](https://x.com/giaaibusi)，[姿势](https://ai-pose-gallery.pages.dev/) / [服装](https://ai-costume-gallery.pages.dev/) / [人像](https://ai-portrait-gallery.pages.dev/)）所有**；中文整理来自 [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh)。本仓库仅做格式转换（PNG→WebP、缩放）与技能化封装，不主张任何图片权利，**不得用于商业用途**。权利人如有异议请提 Issue，将立即删除。
 - `pose-reference-sexy/couple/all`、`costume-reference-sexy` 及 `pose-reference-upper` 的部分分类含成人向内容（18+）；人像均为 AI 生成的写实人像，请勿用于冒充真实人物，仅供成年人用于艺术创作与动作参考，严禁用于涉及未成年人或任何违法内容。
 - 详见 [NOTICE](NOTICE)。
+
+
+## Which skill to pick
+
+| Use case | Skill | Reference images |
+| --- | --- | --- |
+| Single person, any pose | [pose-reference-standard](skills/pose-reference-standard/SKILL.md) | 365 |
+| Upper body & portraits | [pose-reference-upper](skills/pose-reference-upper/SKILL.md) | 400 |
+| Sexy poses (18+) | [pose-reference-sexy](skills/pose-reference-sexy/SKILL.md) | 399 |
+| Couples | [pose-reference-couple](skills/pose-reference-couple/SKILL.md) | 275 |
+| Everything in one place | [pose-reference-all](skills/pose-reference-all/SKILL.md) | 1439 |
+| Outfits & costumes | [costume-reference](skills/costume-reference/SKILL.md) | 1068 |
+| Sexy costumes (18+) | [costume-reference-sexy](skills/costume-reference-sexy/SKILL.md) | 339 |
+| Portraits & faces | [portrait-reference](skills/portrait-reference/SKILL.md) | 1499 |
